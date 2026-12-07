@@ -6,13 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test lib/",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.2",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/caveat-brush": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
+    "drizzle-orm": "^0.45.4",
     "next": "16.4.3",
+    "postgres": "^4.2.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -21,6 +26,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "tailwindcss": "^4",
