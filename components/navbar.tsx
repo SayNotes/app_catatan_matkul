@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   List,
   MagnifyingGlass,
   NotePencil,
+  SignOut,
   X,
 } from "@phosphor-icons/react/dist/ssr";
 
@@ -34,7 +35,29 @@ export function Logo() {
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [saya, setSaya] = useState<{ nama: string; peran: string } | null>(null);
+
+  // dicek ulang tiap pindah halaman supaya ikut berubah setelah masuk/keluar
+  useEffect(() => {
+    fetch("/api/auth/saya")
+      .then((r) => r.json())
+      .then(setSaya, () => setSaya(null));
+  }, [pathname]);
+
+  async function keluar() {
+    await fetch("/api/auth/keluar", { method: "POST" });
+    setSaya(null);
+    router.push("/");
+    router.refresh();
+  }
+
+  const links = [
+    ...LINKS,
+    ...(saya?.peran === "admin" ? [{ href: "/admin", label: "Admin" }] : []),
+    ...(saya ? [] : [{ href: "/masuk", label: "Masuk" }]),
+  ];
 
   const aktif = (href: string) =>
     href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href);
@@ -46,7 +69,7 @@ export function Navbar() {
 
         <nav aria-label="Utama" className="hidden md:block">
           <ul className="flex items-center gap-1 text-sm">
-            {LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -78,6 +101,17 @@ export function Navbar() {
             <span className="hidden sm:inline">Kirim Catatan</span>
             <span className="sm:hidden">Kirim</span>
           </Link>
+          {saya && (
+            <button
+              type="button"
+              onClick={keluar}
+              className="grid size-9 place-items-center rounded-lg border border-[#d9dade] transition-colors hover:border-ink"
+              aria-label={`Keluar (${saya.nama})`}
+              title={`Keluar (${saya.nama})`}
+            >
+              <SignOut aria-hidden />
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -94,7 +128,7 @@ export function Navbar() {
       {open && (
         <nav id="menu-mobile" aria-label="Menu" className="border-t border-line bg-white md:hidden">
           <ul className="mx-auto flex max-w-6xl flex-col px-5 py-2">
-            {LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

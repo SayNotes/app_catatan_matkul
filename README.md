@@ -55,3 +55,25 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ### Search & Deployment
 ![Typesense](https://img.shields.io/badge/Typesense-D63031?style=for-the-badge&logo=typesense&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+## Database, Auth & Admin
+
+- **Database**: Drizzle ORM + PostgreSQL. Isi `DATABASE_URL` (mis. Supabase) di `.env.local`; kalau kosong, otomatis pakai PGlite lokal di `.data/pglite`. Migrasi (`drizzle/`) dijalankan dan data contoh dari `lib/data.ts` di-seed otomatis saat DB pertama kali dibuka.
+- **Ubah skema**: edit `lib/db/schema.ts` lalu `npm run db:generate`.
+- **Admin**: daftarkan email yang tercantum di `ADMIN_EMAILS` (lihat `.env.example`) lewat `/daftar`; akun itu otomatis berperan admin. Panel di `/admin`.
+- **Tes validasi**: `npm test`.
+
+| Endpoint | Metode | Akses |
+| --- | --- | --- |
+| `/api/auth/daftar`, `/api/auth/masuk`, `/api/auth/keluar` | POST | publik |
+| `/api/auth/saya` | GET | publik (null jika belum masuk) |
+| `/api/semester` | GET / POST | publik / admin |
+| `/api/semester/[nomor]` | PATCH / DELETE | admin |
+| `/api/matkul` (`?semester=`) | GET / POST | publik / admin |
+| `/api/matkul/[slug]` | GET / PATCH / DELETE | publik / admin / admin |
+| `/api/catatan` (`?status=`) | GET / POST | publik (admin lihat semua) / login |
+| `/api/catatan/[id]` | GET / PATCH / DELETE | publik* / admin / admin atau penulis |
+| `/api/laporan` (`?status=`) | GET / POST | admin / login |
+| `/api/laporan/[id]` | PATCH | admin |
+
+\* catatan yang belum terverifikasi hanya bisa dibaca admin dan penulisnya.

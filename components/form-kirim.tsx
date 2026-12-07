@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
-import { MATKUL, getMatkul } from "@/lib/data";
+import { MATKUL, type MataKuliah } from "@/lib/data";
 
-type Galat = Partial<Record<"matkul" | "judul" | "pertemuan" | "isi", string>>;
+type Galat = Partial<Record<"matkul" | "judul" | "pertemuan" | "isi" | "_", React.ReactNode>>;
 
 function validasi(d: FormData): Galat {
   const g: Galat = {};
@@ -25,9 +25,18 @@ const input =
 
 export function FormKirim() {
   const sp = useSearchParams();
-  const awal = getMatkul(sp.get("matkul") ?? "")?.slug ?? "";
+  // data contoh dulu supaya select langsung terisi, lalu diganti daftar dari database
+  const [daftar, setDaftar] = useState<MataKuliah[]>(MATKUL);
+  const awal = daftar.find((m) => m.slug === sp.get("matkul"))?.slug ?? "";
   const [galat, setGalat] = useState<Galat>({});
+  const [proses, setProses] = useState(false);
   const [terkirim, setTerkirim] = useState<{ judul: string; matkul: string } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/matkul")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setDaftar, () => {});
+  }, []);
 
   function cekField(e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     const form = e.currentTarget.form;
@@ -41,15 +50,41 @@ export function FormKirim() {
     if (galat[name]) setGalat((prev) => ({ ...prev, [name]: undefined }));
   }
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const g = validasi(d);
     setGalat(g);
     if (Object.values(g).some(Boolean)) return;
+    setProses(true);
+    const res = await fetch("/api/catatan", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(d)),
+    }).catch(() => null);
+    setProses(false);
+    if (res?.status === 401) {
+      setGalat({
+        _: (
+          <>
+            Kamu perlu{" "}
+            <Link href="/masuk" className="font-semibold underline">
+              masuk
+            </Link>{" "}
+            dulu untuk mengirim catatan.
+          </>
+        ),
+      });
+      return;
+    }
+    const body = await res?.json().catch(() => null);
+    if (!res?.ok) {
+      setGalat({ ...body?.galat, _: body?.pesan ?? "Gagal mengirim. Coba lagi." });
+      return;
+    }
     setTerkirim({
       judul: String(d.get("judul")),
-      matkul: getMatkul(String(d.get("matkul")))!.nama,
+      matkul: daftar.find((m) => m.slug === d.get("matkul"))?.nama ?? "",
     });
   }
 
@@ -59,9 +94,8 @@ export function FormKirim() {
         <CheckCircle size={48} weight="fill" className="mx-auto text-[#14a085]" aria-hidden />
         <h2 className="mt-4 text-xl font-bold">Catatan siap ditinjau</h2>
         <p className="mx-auto mt-2 max-w-sm text-sm text-ink-soft">
-          “{terkirim.judul}” untuk {terkirim.matkul} sudah tercatat di
-          formulir. Penyimpanan ke database belum disambungkan, jadi catatan
-          ini belum muncul di rak.
+          “{terkirim.judul}” untuk {terkirim.matkul} sudah tersimpan dan
+          menunggu ditinjau admin.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -106,7 +140,7 @@ export function FormKirim() {
             <option value="" disabled>
               Pilih mata kuliah
             </option>
-            {MATKUL.map((m) => (
+            {daftar.map((m) => (
               <option key={m.slug} value={m.slug}>
                 {m.kode} · {m.nama}
               </option>
@@ -183,15 +217,22 @@ export function FormKirim() {
         />
       </div>
 
+      {galat._ && (
+        <p role="alert" className="rounded-xl bg-[#fde9e5] px-3.5 py-2.5 text-sm text-[#a6321f]">
+          {galat._}
+        </p>
+      )}
+
       <div className="flex flex-col-reverse items-stretch gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">
           Catatan akan ditinjau kurator sebelum diberi tanda terverifikasi.
         </p>
         <button
           type="submit"
-          className="h-11 rounded-full bg-ink px-6 text-sm font-semibold text-white hover:bg-black"
+          disabled={proses}
+          className="h-11 rounded-full bg-ink px-6 text-sm font-semibold text-white hover:bg-black disabled:opacity-60"
         >
-          Kirim untuk ditinjau
+          {proses ? "Mengirim…" : "Kirim untuk ditinjau"}
         </button>
       </div>
     </form>
