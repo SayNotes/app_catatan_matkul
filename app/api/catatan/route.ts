@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
       pertemuan: c.pertemuan,
       status: c.status,
       dibuat: c.dibuat,
-      matkul: { slug: m.slug, nama: m.nama },
+      matkul: { slug: m.slug, nama: m.nama, warna: m.warna, ikon: m.ikon },
       penulis: { username: p.username, nama: p.nama },
     })
     .from(c)

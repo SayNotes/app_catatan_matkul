@@ -13,6 +13,16 @@
   --color-sky-deep: #1597f0;
   --color-sky-bright: #38cbf3;
 
+  /* dashboard admin */
+  --color-mist: #efecf4;
+  --color-mist-deep: #e5e0ef;
+  --color-chip: #f2f2f5;
+  --color-ok: #1f7a46;
+  --color-ok-soft: #e2f5e9;
+  --color-wait: #94600f;
+  --color-danger: #b8321f;
+  --color-danger-soft: #fde9e5;
+
   --animate-float: float 7s ease-in-out infinite;
 
   @keyframes float {
