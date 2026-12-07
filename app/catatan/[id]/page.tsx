@@ -10,6 +10,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { Avatar } from "@/components/avatar";
 import { Sparkle } from "@/components/pastel";
+import { TombolLapor } from "@/components/tombol-lapor";
 import { StatusPill } from "@/components/ui";
 import {
   CATATAN,
@@ -202,6 +203,8 @@ export default async function CatatanPage({
                 </Link>
               </div>
             </div>
+
+            <TombolLapor catatan={c.id} />
 
             {lain.length > 0 && (
               <div className="rounded-[24px] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,.05)]">
