@@ -3,7 +3,7 @@ import { FormAuth } from "@/components/form-auth";
 
 export const metadata: Metadata = {
   title: "Daftar",
-  description: "Buat akun Catatku.",
+  description: "Buat akun Camat.",
 };
 
 export default function DaftarPage() {

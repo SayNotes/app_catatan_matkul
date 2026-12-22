@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,19 +9,10 @@ import {
   UserCircle,
 } from "@phosphor-icons/react/dist/ssr";
 import { Hero } from "@/components/hero";
-import { MatkulCard } from "@/components/matkul-card";
+import { LampuLed } from "@/components/lampu-led";
 import { Avatar } from "@/components/avatar";
 import { IkonMatkulIcon } from "@/components/ikon-matkul";
 import {
-  CincinAtas,
-  PastelDecor,
-  Pil,
-  Sparkle,
-  gradienPastel,
-} from "@/components/pastel";
-import {
-  MATKUL,
-  catatanByMatkul,
   catatanTerbaru,
   catatanTerpopuler,
   formatAngka,
@@ -35,74 +27,36 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <SeksiMatkul />
-      <SeksiKomunitas />
-      <SeksiCaraKerja />
-      <SeksiAjakan />
+      {/* lanjutan suasana hero: ruang belajar malam, diterangi lampu meja */}
+      <div className="bawah-hero relative isolate text-kertas">
+        <LampuLed />
+        <SeksiKomunitas />
+        <SeksiCaraKerja />
+        <SeksiAjakan />
+      </div>
     </>
   );
 }
 
-function JudulSeksi({
-  pil,
-  warna,
-  judul,
-  sub,
-}: {
-  pil: string;
-  warna: "blue" | "amber" | "rose" | "teal";
-  judul: string;
-  sub: string;
-}) {
+const miring = (deg: number) => ({ "--miring": `${deg}deg` }) as CSSProperties;
+
+function JudulSeksi({ label, judul, sub }: { label: string; judul: string; sub: string }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <Pil warna={warna}>{pil}</Pil>
-      <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-[40px] sm:leading-tight">
+      <span className="label-kertas inline-block -rotate-2 px-3 py-1.5 text-xs font-bold tracking-[0.14em] uppercase">
+        {label}
+      </span>
+      <h2 className="mt-5 font-serif text-3xl font-bold tracking-tight text-balance text-kertas sm:text-[44px] sm:leading-[1.08]">
         {judul}
       </h2>
-      <p className="mt-3 text-ink-soft">{sub}</p>
+      <p className="mt-3 text-kertas-soft/80">{sub}</p>
     </div>
   );
 }
 
-/* ---------------- Mata kuliah ---------------- */
-
-function SeksiMatkul() {
-  return (
-    <section className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5">
-        <JudulSeksi
-          pil="Rak per mata kuliah"
-          warna="blue"
-          judul="Mau belajar apa hari ini?"
-          sub="Setiap mata kuliah punya raknya sendiri, diurutkan per pertemuan. Tinggal pilih dan baca."
-        />
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {MATKUL.slice(0, 6).map((m, i) => (
-            <MatkulCard
-              key={m.slug}
-              matkul={m}
-              jumlah={catatanByMatkul(m.slug).length}
-              varian={i}
-            />
-          ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/matkul"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#dedfe3] px-6 text-sm font-semibold text-ink transition-colors hover:border-ink"
-          >
-            Lihat semua mata kuliah <ArrowRight weight="bold" aria-hidden />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Komunitas ---------------- */
+
+const MIRING_UNGGULAN = [-1.6, 1.1, -0.7];
 
 function SeksiKomunitas() {
   const unggulan = catatanTerpopuler(3);
@@ -110,81 +64,66 @@ function SeksiKomunitas() {
   const kontributor = kontributorTeratas(5);
 
   return (
-    <section className="relative overflow-hidden bg-[#f3f8fd] py-20 sm:py-24">
-      <Sparkle className="absolute top-16 left-[8%] hidden size-8 lg:block" color="#bfe0fb" />
-      <Sparkle className="absolute top-40 right-[10%] hidden size-5 lg:block" color="#f3b4bd" />
-
+    <section id="catatan" className="relative scroll-mt-20 py-20 sm:py-28">
       <div className="relative mx-auto max-w-6xl px-5">
         <JudulSeksi
-          pil="Papan komunitas"
-          warna="amber"
+          label="Papan komunitas"
           judul="Paling banyak dibaca minggu ini"
           sub="Catatan unggulan pilihan teman-teman, yang baru masuk, dan siapa yang paling rajin berbagi."
         />
 
-        {/* catatan unggulan: buku catatan berspiral */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* catatan unggulan: lembar kertas bergaris yang ditempel selotip */}
+        <div className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
           {unggulan.map((c, i) => {
             const m = getMatkul(c.matkul)!;
             const u = getPengguna(c.penulis)!;
+            const p = palet(m.warna);
             return (
               <Link
                 key={c.id}
                 href={`/catatan/${c.id}`}
-                className="group relative block pt-3 transition-transform hover:-translate-y-1"
+                className="kertas-catatan flex h-[270px] flex-col py-6 pr-6 pl-[68px] text-ink"
+                style={miring(MIRING_UNGGULAN[i % MIRING_UNGGULAN.length])}
               >
-                <CincinAtas />
-                <article
-                  className="relative flex h-[250px] flex-col overflow-hidden rounded-[22px] p-5 pt-8 text-white"
-                  style={{ background: gradienPastel(m.warna, true) }}
-                >
-                  <PastelDecor warna={m.warna} varian={i} sparkle={false} />
-                  <Sparkle className="absolute right-24 bottom-6 size-5 opacity-80" />
-                  <div className="relative flex items-center gap-2 text-xs font-semibold">
-                    <span className="rounded-full bg-white/25 px-2.5 py-1 ring-1 ring-white/40">
-                      {m.nama}
-                    </span>
-                    <span className="text-white/85">Pertemuan {c.pertemuan}</span>
-                  </div>
-                  <h3 className="relative mt-3 text-[22px] leading-[1.2] font-bold tracking-tight">
-                    {c.judul}
-                  </h3>
-                  <p className="relative mt-2 line-clamp-2 text-sm text-white/90">
-                    {c.ringkasan}
-                  </p>
-                  <div className="relative mt-auto flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-sm font-semibold">
-                      <Avatar
-                        nama={u.nama}
-                        warna={u.warna}
-                        size="xs"
-                        className="ring-2 ring-white/80"
-                      />
-                      {u.nama}
-                    </span>
-                    <span className="flex items-center gap-1 rounded-full bg-white/25 px-2.5 py-1 text-xs font-semibold">
-                      <Heart weight="fill" aria-hidden /> {c.disukai}
-                    </span>
-                  </div>
-                </article>
+                <span aria-hidden className="selotip" />
+                <span className="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] text-ink-soft uppercase">
+                  <span
+                    aria-hidden
+                    className="warna-hangat size-2.5 shrink-0 rounded-full"
+                    style={{ background: p.base }}
+                  />
+                  <span className="truncate">{m.nama}</span>
+                  <span aria-hidden>·</span>
+                  <span className="shrink-0">P{c.pertemuan}</span>
+                </span>
+                <h3 className="mt-3 font-serif text-[22px] leading-[1.15] font-bold tracking-tight">
+                  {c.judul}
+                </h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-[28px] text-ink-soft">{c.ringkasan}</p>
+                <span className="mt-auto flex items-center justify-between">
+                  <span className="flex items-center gap-2 text-sm font-semibold">
+                    <Avatar nama={u.nama} warna={u.warna} size="xs" />
+                    {u.nama}
+                  </span>
+                  <span className="flex items-center gap-1 text-xs font-bold text-[#c2452f]">
+                    <Heart weight="fill" aria-hidden /> {c.disukai}
+                  </span>
+                </span>
               </Link>
             );
           })}
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
           {/* baru masuk */}
-          <div className="rounded-[24px] bg-white p-6 ring-1 ring-[#e6eef6] sm:p-7">
+          <div className="panel-malam p-6 sm:p-7">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold">Baru masuk</h3>
-              <Link
-                href="/matkul"
-                className="text-sm font-semibold text-sky-deep hover:underline"
-              >
+              <h3 className="font-serif text-xl font-bold">Baru masuk</h3>
+              <Link href="/matkul" className="text-sm font-semibold text-lampu hover:underline">
                 Lihat semua
               </Link>
             </div>
-            <ul className="mt-3 divide-y divide-line">
+            <ul className="mt-3 divide-y divide-kertas/10">
               {terbaru.map((c) => {
                 const m = getMatkul(c.matkul)!;
                 const u = getPengguna(c.penulis)!;
@@ -192,30 +131,27 @@ function SeksiKomunitas() {
                 return (
                   <li key={c.id} className="flex items-center gap-4 py-3.5">
                     <span
-                      className="grid size-11 shrink-0 place-items-center rounded-2xl"
-                      style={{ background: p.soft, color: p.dark }}
+                      className="warna-hangat grid size-11 shrink-0 place-items-center rounded-[4px] text-kertas shadow-[3px_3px_0_rgb(0_0_0/0.3)]"
+                      style={{ background: p.base }}
                     >
                       <IkonMatkulIcon ikon={m.ikon} size={20} weight="bold" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/catatan/${c.id}`}
-                        className="line-clamp-1 font-semibold hover:underline"
+                        className="line-clamp-1 font-semibold text-kertas hover:text-lampu"
                       >
                         {c.judul}
                       </Link>
-                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted">
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-kertas-soft/70">
                         <span>{m.nama}</span>
                         <span aria-hidden>·</span>
-                        <Link
-                          href={`/profil/${u.username}`}
-                          className="font-medium text-ink-soft hover:text-ink"
-                        >
+                        <Link href={`/profil/${u.username}`} className="font-medium hover:text-kertas">
                           {u.nama}
                         </Link>
                       </p>
                     </div>
-                    <span className="hidden shrink-0 text-xs text-muted sm:block">
+                    <span className="hidden shrink-0 text-xs text-kertas-soft/60 sm:block">
                       {formatTanggal(c.tanggal)}
                     </span>
                   </li>
@@ -225,44 +161,34 @@ function SeksiKomunitas() {
           </div>
 
           {/* kontributor */}
-          <div className="flex flex-col rounded-[24px] bg-white p-6 ring-1 ring-[#e6eef6] sm:p-7">
+          <div className="panel-malam flex flex-col p-6 sm:p-7">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold">Kontributor teratas</h3>
-              <Link
-                href="/kontributor"
-                className="text-sm font-semibold text-sky-deep hover:underline"
-              >
+              <h3 className="font-serif text-xl font-bold">Kontributor teratas</h3>
+              <Link href="/kontributor" className="text-sm font-semibold text-lampu hover:underline">
                 Semua
               </Link>
             </div>
-            <ol className="mt-3 mb-5 space-y-1">
+            <ol className="mt-3 mb-6 space-y-1">
               {kontributor.map((k, i) => (
                 <li key={k.username}>
                   <Link
                     href={`/profil/${k.username}`}
-                    className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-[#f3f8fd]"
+                    className="flex items-center gap-3 rounded-[4px] p-2 transition-colors hover:bg-kertas/5"
                   >
-                    <span className="w-5 text-center text-sm font-bold text-muted">
-                      {i + 1}
-                    </span>
+                    <span className="w-5 text-center font-serif text-base font-bold text-lampu">{i + 1}</span>
                     <Avatar nama={k.nama} warna={k.warna} size="sm" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold">
-                        {k.nama}
-                      </span>
-                      <span className="block text-xs text-muted">
+                      <span className="block truncate text-sm font-semibold text-kertas">{k.nama}</span>
+                      <span className="block text-xs text-kertas-soft/70">
                         {k.stat.jumlah} catatan · {formatAngka(k.stat.disukai)} suka
                       </span>
                     </span>
-                    <ArrowRight aria-hidden className="text-muted" />
+                    <ArrowRight aria-hidden className="text-kertas-soft/50" />
                   </Link>
                 </li>
               ))}
             </ol>
-            <Link
-              href="/kirim"
-              className="mt-auto flex h-11 items-center justify-center gap-2 rounded-full bg-[#eaf5fe] text-sm font-semibold text-sky-deep transition-colors hover:bg-[#dcefff]"
-            >
+            <Link href="/kirim" className="tombol-lampu mt-auto flex h-11 items-center justify-center gap-2 text-sm font-bold">
               <NotePencil weight="bold" aria-hidden /> Jadi kontributor
             </Link>
           </div>
@@ -280,52 +206,46 @@ function SeksiCaraKerja() {
       Icon: MagnifyingGlass,
       judul: "Pilih mata kuliah",
       teks: "Buka rak mata kuliahmu, lalu saring catatan per pertemuan atau kata kunci.",
-      warna: "blue" as const,
     },
     {
       Icon: UserCircle,
       judul: "Cek penulisnya",
       teks: "Setiap catatan menampilkan profil pengirim: prodi, angkatan, dan catatan lainnya.",
-      warna: "rose" as const,
     },
     {
       Icon: NotePencil,
       judul: "Kirim catatanmu",
       teks: "Unggah ringkasanmu. Kurator meninjau sebelum diberi tanda terverifikasi.",
-      warna: "amber" as const,
     },
   ];
+  const MIRING_IKON = [-4, 3, -2];
   return (
-    <section id="cara-kerja" className="scroll-mt-20 bg-white py-20 sm:py-24">
+    <section id="cara-kerja" className="relative scroll-mt-20 border-t border-kertas/10 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <JudulSeksi
-          pil="Cara kerja"
-          warna="rose"
+          label="Cara kerja"
           judul="Tiga langkah, tanpa ribet"
           sub="Tidak perlu grup chat berisi ratusan foto papan tulis lagi."
         />
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {langkah.map(({ Icon, judul, teks, warna }, i) => (
-            <li
-              key={judul}
-              className="rounded-[24px] bg-white p-2 ring-1 ring-line"
-            >
-              <div
-                className="relative flex h-28 items-end overflow-hidden rounded-[18px] p-4 text-white"
-                style={{ background: gradienPastel(warna) }}
+        <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+          {/* garis putus-putus yang menyambung ketiga langkah */}
+          <span
+            aria-hidden
+            className="absolute top-9 right-[17%] left-[17%] hidden border-t-2 border-dashed border-kertas/20 md:block"
+          />
+          {langkah.map(({ Icon, judul, teks }, i) => (
+            <li key={judul} className="relative text-center">
+              <span
+                className="label-kertas relative mx-auto grid size-[72px] place-items-center rounded-full"
+                style={{ rotate: `${MIRING_IKON[i]}deg` }}
               >
-                <PastelDecor warna={warna} varian={i} />
-                <span className="relative grid size-11 place-items-center rounded-2xl bg-white/25 ring-1 ring-white/50">
-                  <Icon size={22} weight="bold" aria-hidden />
-                </span>
-                <span className="absolute right-5 bottom-2 text-4xl font-extrabold text-white/80">
+                <Icon size={30} weight="duotone" aria-hidden />
+                <span className="absolute -top-1 -right-1 grid size-7 place-items-center rounded-full bg-lampu font-serif text-sm font-bold text-malam">
                   {i + 1}
                 </span>
-              </div>
-              <div className="px-3 pt-4 pb-3">
-                <h3 className="text-lg font-bold">{judul}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{teks}</p>
-              </div>
+              </span>
+              <h3 className="mt-6 font-serif text-xl font-bold text-kertas">{judul}</h3>
+              <p className="mx-auto mt-2 max-w-[30ch] text-sm leading-relaxed text-kertas-soft/80">{teks}</p>
             </li>
           ))}
         </ol>
@@ -334,36 +254,28 @@ function SeksiCaraKerja() {
   );
 }
 
-/* ---------------- Ajakan: pita biru seperti bawah hero ---------------- */
+/* ---------------- Ajakan: selembar kertas di bawah lampu ---------------- */
 
 function SeksiAjakan() {
   return (
-    <section className="px-3 pb-16 sm:px-5">
+    <section className="relative px-5 pt-6 pb-24 sm:pb-28">
       <div
-        className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] px-8 py-14 text-center text-white sm:px-12"
-        style={{
-          background:
-            "radial-gradient(80% 90% at 90% 100%, #5ad8f6 0%, transparent 60%), radial-gradient(60% 70% at 0% 0%, #22b4f4 0%, transparent 60%), linear-gradient(160deg, #0d8bec 0%, #1aa6f2 50%, #36c6f2 100%)",
-        }}
+        className="kertas-catatan block mx-auto max-w-3xl py-14 pr-8 pl-[76px] text-center text-ink sm:pr-14"
+        style={miring(-0.8)}
       >
-        <Sparkle className="absolute top-8 left-[10%] size-10 opacity-70" />
-        <Sparkle className="absolute right-[12%] bottom-10 size-14 opacity-60" />
-        <Sparkle className="absolute top-12 right-[22%] size-5 opacity-80" />
-        <div className="relative mx-auto max-w-xl">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Catatanmu rapi?{" "}
-            <span className="font-brush font-normal">Bagikan!</span>
-          </h2>
-          <p className="mt-3 text-white/85">
-            Satu catatan bisa menyelamatkan teman yang izin sakit minggu lalu.
-          </p>
-          <Link
-            href="/kirim"
-            className="mt-7 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink transition-colors hover:bg-[#eef7ff]"
-          >
-            Kirim catatan <ArrowUpRight weight="bold" aria-hidden />
-          </Link>
-        </div>
+        <span aria-hidden className="selotip" />
+        <h2 className="font-serif text-3xl font-bold tracking-tight sm:text-[42px] sm:leading-[1.1]">
+          Catatanmu rapi? <span className="font-brush font-normal text-lampu-tua">Bagikan!</span>
+        </h2>
+        <p className="mt-3 text-ink-soft">
+          Satu catatan bisa menyelamatkan teman yang izin sakit minggu lalu.
+        </p>
+        <Link
+          href="/kirim"
+          className="label-adegan label-nav mt-8 inline-flex items-center gap-2 px-6 py-3 text-[15px] font-semibold"
+        >
+          Kirim catatan <ArrowUpRight weight="bold" aria-hidden />
+        </Link>
       </div>
     </section>
   );
