@@ -1,5 +1,9 @@
 import {
+  BookOpenText,
+  Brain,
+  Camera,
   ChartBar,
+  ChatsCircle,
   Code,
   Cpu,
   CursorClick,
@@ -20,6 +24,10 @@ const MAP = {
   math: MathOperations,
   chart: ChartBar,
   cursor: CursorClick,
+  book: BookOpenText,
+  chat: ChatsCircle,
+  camera: Camera,
+  brain: Brain,
 } as const;
 
 export function IkonMatkulIcon({

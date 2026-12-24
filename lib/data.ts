@@ -1,3 +1,4 @@
+import { MATKUL_FKI } from "./matkul-fki";
 import type { Warna } from "./warna";
 
 /**
@@ -13,15 +14,19 @@ export type IkonMatkul =
   | "cpu"
   | "math"
   | "chart"
-  | "cursor";
+  | "cursor"
+  | "book"
+  | "chat"
+  | "camera"
+  | "brain";
 
 export interface MataKuliah {
   slug: string;
   kode: string;
   nama: string;
   semester: number;
-  sks: number;
-  dosen: string;
+  sks: number; // 0 = belum diketahui
+  dosen: string; // "" = belum diketahui
   prodi: string;
   deskripsi: string;
   warna: Warna;
@@ -62,114 +67,16 @@ export interface Catatan {
   isi: BlokIsi[];
 }
 
-export const MATKUL: MataKuliah[] = [
-  {
-    slug: "struktur-data",
-    kode: "IF2110",
-    nama: "Struktur Data",
-    semester: 3,
-    sks: 3,
-    dosen: "Dr. Hendra Wijaya, M.Kom.",
-    prodi: "Informatika",
-    deskripsi:
-      "Array, linked list, stack, queue, pohon, graf, dan analisis kompleksitas.",
-    warna: "teal",
-    ikon: "tree",
-  },
-  {
-    slug: "basis-data",
-    kode: "IF2240",
-    nama: "Basis Data",
-    semester: 4,
-    sks: 3,
-    dosen: "Rina Kartika, S.T., M.Sc.",
-    prodi: "Informatika",
-    deskripsi:
-      "Model relasional, SQL, normalisasi, transaksi, dan desain skema.",
-    warna: "amber",
-    ikon: "database",
-  },
-  {
-    slug: "pemrograman-web",
-    kode: "IF2250",
-    nama: "Pemrograman Web",
-    semester: 4,
-    sks: 3,
-    dosen: "Aditya Saputra, S.Kom., M.T.",
-    prodi: "Informatika",
-    deskripsi: "HTML, CSS, JavaScript, HTTP, dan dasar framework modern.",
-    warna: "rose",
-    ikon: "code",
-  },
-  {
-    slug: "jaringan-komputer",
-    kode: "IF3130",
-    nama: "Jaringan Komputer",
-    semester: 5,
-    sks: 3,
-    dosen: "Ir. Bambang Sutrisno, M.T.",
-    prodi: "Teknik Komputer",
-    deskripsi: "Model OSI & TCP/IP, subnetting, routing, dan keamanan dasar.",
-    warna: "blue",
-    ikon: "network",
-  },
-  {
-    slug: "sistem-operasi",
-    kode: "IF2230",
-    nama: "Sistem Operasi",
-    semester: 4,
-    sks: 3,
-    dosen: "Dewi Anggraini, S.Kom., M.Kom.",
-    prodi: "Informatika",
-    deskripsi: "Proses, penjadwalan CPU, sinkronisasi, memori, dan berkas.",
-    warna: "violet",
-    ikon: "cpu",
-  },
-  {
-    slug: "kalkulus-1",
-    kode: "MA1101",
-    nama: "Kalkulus I",
-    semester: 1,
-    sks: 4,
-    dosen: "Prof. Siti Marlina, Ph.D.",
-    prodi: "Matematika",
-    deskripsi: "Limit, turunan, aplikasi turunan, dan pengantar integral.",
-    warna: "coral",
-    ikon: "math",
-  },
-  {
-    slug: "statistika",
-    kode: "MA2181",
-    nama: "Statistika & Probabilitas",
-    semester: 3,
-    sks: 3,
-    dosen: "Yusuf Maulana, S.Si., M.Stat.",
-    prodi: "Matematika",
-    deskripsi: "Peluang, distribusi, estimasi, dan uji hipotesis.",
-    warna: "blue",
-    ikon: "chart",
-  },
-  {
-    slug: "imk",
-    kode: "IF3151",
-    nama: "Interaksi Manusia & Komputer",
-    semester: 5,
-    sks: 3,
-    dosen: "Laras Setyaningrum, S.Ds., M.Ds.",
-    prodi: "Sistem Informasi",
-    deskripsi: "Prinsip usability, riset pengguna, prototipe, dan evaluasi.",
-    warna: "violet",
-    ikon: "cursor",
-  },
-];
+/** Daftar mata kuliah FKI UMS (4 prodi + MKU), hasil generate dari CSV: lihat lib/matkul-fki.ts. */
+export const MATKUL: MataKuliah[] = MATKUL_FKI;
 
 export const PENGGUNA: Pengguna[] = [
   {
     username: "nadia-putri",
     nama: "Nadia Putri",
-    prodi: "Informatika",
+    prodi: "Teknik Informatika",
     angkatan: 2023,
-    kampus: "Universitas Nusantara",
+    kampus: "Universitas Muhammadiyah Surakarta",
     bio: "Suka merangkum materi jadi peta konsep. Fokus di struktur data dan basis data.",
     warna: "rose",
     bergabung: "2025-02-14",
@@ -178,9 +85,9 @@ export const PENGGUNA: Pengguna[] = [
   {
     username: "rizky-pratama",
     nama: "Rizky Pratama",
-    prodi: "Informatika",
+    prodi: "Teknik Informatika",
     angkatan: 2022,
-    kampus: "Universitas Nusantara",
+    kampus: "Universitas Muhammadiyah Surakarta",
     bio: "Asisten praktikum Sistem Operasi. Catatanku banyak contoh kode.",
     warna: "teal",
     bergabung: "2024-09-03",
@@ -191,7 +98,7 @@ export const PENGGUNA: Pengguna[] = [
     nama: "Salsabila Azzahra",
     prodi: "Sistem Informasi",
     angkatan: 2023,
-    kampus: "Universitas Nusantara",
+    kampus: "Universitas Muhammadiyah Surakarta",
     bio: "Senang hal-hal UX dan desain database. Catatan rapi, warna-warni.",
     warna: "amber",
     bergabung: "2025-03-21",
@@ -199,9 +106,9 @@ export const PENGGUNA: Pengguna[] = [
   {
     username: "bima-aditya",
     nama: "Bima Aditya",
-    prodi: "Teknik Komputer",
+    prodi: "Teknik Informatika",
     angkatan: 2022,
-    kampus: "Universitas Nusantara",
+    kampus: "Universitas Muhammadiyah Surakarta",
     bio: "Anak lab jaringan. Kalau ada soal subnetting, tanya aku.",
     warna: "blue",
     bergabung: "2024-11-10",
@@ -209,9 +116,9 @@ export const PENGGUNA: Pengguna[] = [
   {
     username: "intan-kirana",
     nama: "Intan Kirana",
-    prodi: "Informatika",
+    prodi: "Teknik Informatika",
     angkatan: 2024,
-    kampus: "Universitas Nusantara",
+    kampus: "Universitas Muhammadiyah Surakarta",
     bio: "Mahasiswa baru yang rajin nyatet. Mulai dari Kalkulus dulu.",
     warna: "violet",
     bergabung: "2025-08-30",
@@ -219,9 +126,9 @@ export const PENGGUNA: Pengguna[] = [
   {
     username: "fajar-hidayat",
     nama: "Fajar Hidayat",
-    prodi: "Matematika",
+    prodi: "Kecerdasan Buatan",
     angkatan: 2023,
-    kampus: "Universitas Nusantara",
+    kampus: "Universitas Muhammadiyah Surakarta",
     bio: "Membuat ringkasan rumus dan contoh soal bertahap.",
     warna: "coral",
     bergabung: "2025-01-05",
@@ -234,7 +141,7 @@ export const CATATAN: Catatan[] = [
     judul: "Pohon AVL & Rotasi Penyeimbang",
     ringkasan:
       "Kapan pohon perlu diseimbangkan, empat jenis rotasi, dan cara menghitung balance factor.",
-    matkul: "struktur-data",
+    matkul: "algoritma-dan-struktur-data-ti",
     penulis: "nadia-putri",
     pertemuan: 9,
     tanggal: "2026-11-28",
@@ -274,7 +181,7 @@ export const CATATAN: Catatan[] = [
     judul: "Linked List: Single, Double, Circular",
     ringkasan:
       "Perbandingan tiga jenis linked list beserta operasi sisip dan hapus.",
-    matkul: "struktur-data",
+    matkul: "algoritma-dan-struktur-data-ti",
     penulis: "rizky-pratama",
     pertemuan: 4,
     tanggal: "2026-10-02",
@@ -306,7 +213,7 @@ export const CATATAN: Catatan[] = [
     id: "graf-bfs-dfs",
     judul: "Penelusuran Graf: BFS vs DFS",
     ringkasan: "Cara kerja, struktur data pendukung, dan contoh penelusuran.",
-    matkul: "struktur-data",
+    matkul: "algoritma-dan-struktur-data-ti",
     penulis: "intan-kirana",
     pertemuan: 12,
     tanggal: "2026-12-03",
@@ -333,7 +240,7 @@ export const CATATAN: Catatan[] = [
     judul: "Normalisasi sampai 3NF dan BCNF",
     ringkasan:
       "Langkah memecah tabel berdasarkan dependensi fungsional, dengan contoh tabel KRS.",
-    matkul: "basis-data",
+    matkul: "sistem-basis-data-ti",
     penulis: "salsabila-azzahra",
     pertemuan: 6,
     tanggal: "2026-11-20",
@@ -367,7 +274,7 @@ export const CATATAN: Catatan[] = [
     id: "sql-join",
     judul: "Ragam JOIN di SQL dengan Diagram",
     ringkasan: "INNER, LEFT, RIGHT, FULL, dan kapan memakai masing-masing.",
-    matkul: "basis-data",
+    matkul: "sistem-basis-data-ti",
     penulis: "nadia-putri",
     pertemuan: 8,
     tanggal: "2026-11-24",
@@ -390,7 +297,7 @@ export const CATATAN: Catatan[] = [
     id: "transaksi-acid",
     judul: "Transaksi dan Sifat ACID",
     ringkasan: "Atomicity, consistency, isolation, durability dengan contoh transfer saldo.",
-    matkul: "basis-data",
+    matkul: "sistem-basis-data-ti",
     penulis: "rizky-pratama",
     pertemuan: 11,
     tanggal: "2026-12-01",
@@ -414,7 +321,7 @@ export const CATATAN: Catatan[] = [
     id: "flexbox-grid",
     judul: "Layout CSS: Flexbox vs Grid",
     ringkasan: "Kapan satu dimensi, kapan dua dimensi, plus pola layout umum.",
-    matkul: "pemrograman-web",
+    matkul: "pemrograman-web-ti",
     penulis: "salsabila-azzahra",
     pertemuan: 3,
     tanggal: "2026-09-26",
@@ -437,7 +344,7 @@ export const CATATAN: Catatan[] = [
     id: "http-rest",
     judul: "HTTP, Status Code, dan REST API",
     ringkasan: "Metode HTTP, arti status code, dan prinsip desain endpoint.",
-    matkul: "pemrograman-web",
+    matkul: "pemrograman-web-ti",
     penulis: "bima-aditya",
     pertemuan: 7,
     tanggal: "2026-11-05",
@@ -508,7 +415,7 @@ export const CATATAN: Catatan[] = [
     id: "penjadwalan-cpu",
     judul: "Algoritma Penjadwalan CPU",
     ringkasan: "FCFS, SJF, Round Robin, Priority, dengan Gantt chart.",
-    matkul: "sistem-operasi",
+    matkul: "sistem-operasi-ti",
     penulis: "rizky-pratama",
     pertemuan: 5,
     tanggal: "2026-10-20",
@@ -531,7 +438,7 @@ export const CATATAN: Catatan[] = [
     id: "deadlock",
     judul: "Deadlock: Syarat dan Pencegahan",
     ringkasan: "Empat kondisi Coffman dan algoritma Banker.",
-    matkul: "sistem-operasi",
+    matkul: "sistem-operasi-ti",
     penulis: "nadia-putri",
     pertemuan: 8,
     tanggal: "2026-11-12",
@@ -559,7 +466,7 @@ export const CATATAN: Catatan[] = [
     id: "limit-fungsi",
     judul: "Limit Fungsi & Teknik Penyelesaian",
     ringkasan: "Substitusi, faktorisasi, kali sekawan, dan limit tak hingga.",
-    matkul: "kalkulus-1",
+    matkul: "kalkulus-ti",
     penulis: "intan-kirana",
     pertemuan: 2,
     tanggal: "2026-09-15",
@@ -579,7 +486,7 @@ export const CATATAN: Catatan[] = [
     id: "turunan-aturan",
     judul: "Aturan Turunan: Rantai, Hasil Kali, Hasil Bagi",
     ringkasan: "Ringkasan rumus dan contoh soal bertahap.",
-    matkul: "kalkulus-1",
+    matkul: "kalkulus-ti",
     penulis: "fajar-hidayat",
     pertemuan: 6,
     tanggal: "2026-10-27",
@@ -602,7 +509,7 @@ export const CATATAN: Catatan[] = [
     id: "distribusi-normal",
     judul: "Distribusi Normal & Nilai Z",
     ringkasan: "Membaca tabel Z dan menghitung peluang pada kurva normal.",
-    matkul: "statistika",
+    matkul: "probabilitas-dan-statistik",
     penulis: "fajar-hidayat",
     pertemuan: 9,
     tanggal: "2026-11-30",
@@ -622,7 +529,7 @@ export const CATATAN: Catatan[] = [
     id: "heuristik-nielsen",
     judul: "10 Heuristik Usability Nielsen",
     ringkasan: "Daftar heuristik beserta contoh pelanggaran di aplikasi kampus.",
-    matkul: "imk",
+    matkul: "interaksi-manusia-dan-komputer-si",
     penulis: "salsabila-azzahra",
     pertemuan: 4,
     tanggal: "2026-10-09",
@@ -640,6 +547,21 @@ export const CATATAN: Catatan[] = [
 ];
 
 /* ---------- Query helper ---------- */
+
+/** Matkul dengan catatan terbanyak (untuk rak di hero dan footer). */
+export function matkulPopuler(n: number) {
+  const jumlah = new Map<string, number>();
+  for (const c of CATATAN) jumlah.set(c.matkul, (jumlah.get(c.matkul) ?? 0) + 1);
+  return MATKUL.map((m, i) => ({ m, i, j: jumlah.get(m.slug) ?? 0 }))
+    .sort((a, b) => b.j - a.j || a.m.semester - b.m.semester || a.i - b.i)
+    .slice(0, n)
+    .map((x) => x.m);
+}
+
+/** "3 SKS", atau "" kalau SKS belum diketahui. */
+export function labelSks(m: Pick<MataKuliah, "sks">) {
+  return m.sks > 0 ? `${m.sks} SKS` : "";
+}
 
 export function getMatkul(slug: string) {
   return MATKUL.find((m) => m.slug === slug);

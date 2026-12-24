@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { GeoArt } from "./geo-art";
 import { IkonMatkulIcon } from "./ikon-matkul";
 import { RakInteraktif, type ItemRak } from "./rak-interaktif";
-import { MATKUL, catatanByMatkul, type MataKuliah } from "@/lib/data";
+import { MATKUL, catatanByMatkul, labelSks, matkulPopuler, type MataKuliah } from "@/lib/data";
 import { palet } from "@/lib/warna";
 
 /**
@@ -28,7 +28,8 @@ const BINTANG = `polygon(${Array.from({ length: 28 }, (_, i) => {
 }).join(", ")})`;
 
 export function RakMatkul() {
-  const items: ItemRak[] = MATKUL.map((m, i) => {
+  // rak hero cukup 8 buku (matkul dengan catatan terbanyak) + sampul "Semua Mata Kuliah"
+  const items: ItemRak[] = matkulPopuler(8).map((m, i) => {
     const jumlah = catatanByMatkul(m.slug).length;
     return {
       key: m.slug,
@@ -36,7 +37,7 @@ export function RakMatkul() {
       label: `${m.nama}, semester ${m.semester}, ${jumlah} catatan`,
       warna: palet(m.warna).dark,
       judul: m.nama,
-      sub: `Semester ${m.semester} · ${m.sks} SKS`,
+      sub: [`Semester ${m.semester}`, labelSks(m)].filter(Boolean).join(" · "),
       kode: `${m.kode} · ${jumlah} catatan`,
       miring: MIRING[i % MIRING.length],
       sampul: <Sampul m={m} varian={i % 4} />,
@@ -50,7 +51,7 @@ export function RakMatkul() {
     judul: "Semua Mata Kuliah",
     sub: "Koleksi lengkap",
     kode: `${MATKUL.length} matkul`,
-    miring: MIRING[MATKUL.length % MIRING.length],
+    miring: MIRING[8 % MIRING.length],
     sampul: <SampulSemua jumlah={MATKUL.length} />,
   });
 
@@ -218,7 +219,8 @@ function SampulSemua({ jumlah }: { jumlah: number }) {
           clipPath: BINTANG,
           background: MALAM,
           color: "#ffffff",
-          fontSize: u(0.13),
+          // angka 3 digit (mis. 200) dikecilkan supaya tetap di dalam bintang
+          fontSize: u(jumlah >= 100 ? 0.095 : 0.13),
         }}
       >
         {jumlah}

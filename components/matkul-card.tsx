@@ -47,8 +47,8 @@ export function MatkulCard({
         </p>
         <div className="mt-auto flex items-center justify-between pt-5">
           <span className="text-sm text-muted">
-            <span className="font-semibold text-ink">{jumlah}</span> catatan ·{" "}
-            {matkul.sks} SKS
+            <span className="font-semibold text-ink">{jumlah}</span> catatan
+            {matkul.sks > 0 && ` · ${matkul.sks} SKS`}
           </span>
           <span
             className="grid size-9 place-items-center rounded-full bg-[var(--s)] text-[var(--d)] transition-colors group-hover:bg-[var(--d)] group-hover:text-white"

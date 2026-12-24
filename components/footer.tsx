@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MATKUL } from "@/lib/data";
+import { matkulPopuler } from "@/lib/data";
 
 /* footer gelap, menyambung suasana malam dari hero */
 export function Footer() {
@@ -19,7 +19,7 @@ export function Footer() {
         <div>
           <h3 className="font-serif text-base font-bold text-kertas">Mata kuliah populer</h3>
           <ul className="mt-3 space-y-2 text-sm text-kertas-soft/80">
-            {MATKUL.slice(0, 4).map((m) => (
+            {matkulPopuler(4).map((m) => (
               <li key={m.slug}>
                 <Link href={`/matkul/${m.slug}`} className="hover:text-lampu">
                   {m.nama}

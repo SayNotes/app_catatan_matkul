@@ -215,7 +215,7 @@ export default async function ProfilPage({
                     className="rounded-2xl border border-line p-4 transition-colors hover:border-[#cfd0d4]"
                   >
                     <p className="line-clamp-1 text-sm font-bold">{m.nama}</p>
-                    <p className="text-xs text-muted">{m.dosen}</p>
+                    <p className="text-xs text-muted">{m.dosen || m.prodi}</p>
                     <div className="mt-3 flex items-end justify-between">
                       <span className="inline-flex items-center gap-1 rounded-md bg-canvas px-2 py-1 text-xs font-semibold">
                         <BookOpenText aria-hidden /> {n} catatan

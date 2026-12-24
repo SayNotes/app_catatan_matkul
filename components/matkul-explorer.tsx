@@ -68,7 +68,7 @@ export function MatkulExplorer() {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="mis. normalisasi, subnet, IF2110"
+            placeholder="mis. normalisasi, kalkulus, TI407"
             className="h-12 w-full rounded-xl border border-line bg-white pr-10 pl-11 text-sm shadow-[0_1px_2px_rgba(0,0,0,.04)] outline-none placeholder:text-muted focus:border-ink"
           />
           {q && (

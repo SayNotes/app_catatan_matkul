@@ -10,7 +10,20 @@ import type { Warna } from "./warna";
 
 export const PERAN = ["mahasiswa", "admin"] as const;
 export const WARNA = ["teal", "amber", "rose", "blue", "violet", "coral"] as const satisfies readonly Warna[];
-export const IKON = ["tree", "database", "code", "network", "cpu", "math", "chart", "cursor"] as const satisfies readonly IkonMatkul[];
+export const IKON = [
+  "tree",
+  "database",
+  "code",
+  "network",
+  "cpu",
+  "math",
+  "chart",
+  "cursor",
+  "book",
+  "chat",
+  "camera",
+  "brain",
+] as const satisfies readonly IkonMatkul[];
 export const STATUS_CATATAN = ["Ditinjau", "Terverifikasi", "Ditolak"] as const;
 export const KATEGORI_LAPORAN = ["spam", "plagiat", "tidak-pantas", "salah-matkul", "lainnya"] as const;
 export const STATUS_LAPORAN = ["Terbuka", "Selesai", "Ditolak"] as const;
@@ -77,11 +90,12 @@ export function periksa(skema: Record<string, Aturan<unknown>>, input: unknown, 
 export const SKEMA = {
   semester: { nomor: bulat(1, 14), nama: teks(3, 40) },
   matkul: {
-    kode: pola(/^[A-Z]{2,4}\d{3,4}$/, "Format kode mis. IF2110.", (s) => s.toUpperCase()),
+    // kode resmi UMS bisa panjang (SIF3251301, KOM50643) atau kode Camat (TI407, TIP001)
+    kode: pola(/^[A-Z]{2,4}\d{3,8}$/, "Format kode mis. SIF3251301 atau TI407.", (s) => s.toUpperCase()),
     nama: teks(3, 100),
     semester: bulat(1, 14),
-    sks: bulat(1, 6),
-    dosen: teks(3, 100),
+    sks: bulat(0, 8),
+    dosen: teks(0, 100),
     prodi: teks(2, 60),
     deskripsi: teks(10, 300),
     warna: salahSatu(WARNA),

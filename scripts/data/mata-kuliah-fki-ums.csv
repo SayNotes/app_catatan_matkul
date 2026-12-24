@@ -1,0 +1,278 @@
+semester,nama_matkul,prodi,jenjang,kode
+1,Agama,Teknik Informatika,S1,
+1,English for Academic Purpose,Teknik Informatika,S1,
+1,Algoritma dan Pemrograman,Teknik Informatika,S1,
+1,Praktikum Algoritma dan Pemrograman,Teknik Informatika,S1,
+1,Kalkulus,Teknik Informatika,S1,
+1,Kepemimpinan dan Komunikasi Interpersonal,Teknik Informatika,S1,
+1,Pemrograman Visual,Teknik Informatika,S1,
+1,Logika dan Himpunan,Teknik Informatika,S1,
+2,Ibadah dan Muamalah,Teknik Informatika,S1,
+2,Standardized Test Preparation,Teknik Informatika,S1,
+2,Sistem dan Teknologi Informasi,Teknik Informatika,S1,
+2,Sistem Digital,Teknik Informatika,S1,
+2,Praktikum Sistem Digital,Teknik Informatika,S1,
+2,Matematika Diskret,Teknik Informatika,S1,
+2,Aljabar Linier dan Matriks,Teknik Informatika,S1,
+2,Sistem Basis Data,Teknik Informatika,S1,
+2,Praktikum Sistem Basis Data,Teknik Informatika,S1,
+3,Islam dan IPTEKS,Teknik Informatika,S1,
+3,Pancasila,Teknik Informatika,S1,
+3,Sistem Operasi,Teknik Informatika,S1,
+3,Praktikum Sistem Operasi,Teknik Informatika,S1,
+3,Metode Numerik,Teknik Informatika,S1,
+3,Pemrograman Berorientasi Obyek,Teknik Informatika,S1,
+3,Praktikum Pemrograman Berorientasi Obyek,Teknik Informatika,S1,
+3,Teori Bahasa dan Automata,Teknik Informatika,S1,
+3,Komunikasi Data,Teknik Informatika,S1,
+4,Bahasa Indonesia,Teknik Informatika,S1,
+4,Kemuhammadiyahan,Teknik Informatika,S1,
+4,Algoritma dan Struktur Data,Teknik Informatika,S1,
+4,Praktikum Algoritma dan Struktur Data,Teknik Informatika,S1,
+4,Pemrograman WEB,Teknik Informatika,S1,
+4,Praktikum Pemrograman WEB,Teknik Informatika,S1,
+4,Jaringan Komputer,Teknik Informatika,S1,
+4,Praktikum Jaringan Komputer,Teknik Informatika,S1,
+4,Rekayasa Perangkat Lunak,Teknik Informatika,S1,
+4,Organisasi dan Arsitektur Komputer,Teknik Informatika,S1,
+5,Pemrograman Web Berbasis Framework,Teknik Informatika,S1,
+5,Infrastruktur dan Platform Sains Data,Teknik Informatika,S1,
+5,Probabilitas dan Statistik,Teknik Informatika,S1,
+5,Metodologi Penelitian dan Publikasi Ilmiah,Teknik Informatika,S1,
+5,Manajemen Proyek Perangkat Lunak,Teknik Informatika,S1,
+5,Data Warehousing dan Data Mining,Teknik Informatika,S1,
+5,Praktikum Data Warehousing dan Data Mining,Teknik Informatika,S1,
+5,Analisis dan Perancangan Sistem,Teknik Informatika,S1,
+5,Administrasi Jaringan Komputer,Teknik Informatika,S1,
+5,Cloud Computing,Teknik Informatika,S1,
+5,Internet of Things (IoT),Teknik Informatika,S1,
+5,Praktikum Internet of Things,Teknik Informatika,S1,
+5,Kecerdasan Buatan,Teknik Informatika,S1,
+5,Animasi Komputer,Teknik Informatika,S1,
+5,Virtual World,Teknik Informatika,S1,
+6,Praktek Kerja Nyata (PKN),Teknik Informatika,S1,
+6,Kewarganegaraan,Teknik Informatika,S1,
+6,Pemrograman Perangkat Mobile,Teknik Informatika,S1,
+6,Sistem Multimedia,Teknik Informatika,S1,
+6,Capstone Project,Teknik Informatika,S1,
+6,Audit dan Tata Kelola Teknologi Informasi,Teknik Informatika,S1,
+6,Pengujian Perangkat Lunak,Teknik Informatika,S1,
+6,Keamanan Jaringan Komputer,Teknik Informatika,S1,
+6,Praktikum Keamanan Jaringan Komputer,Teknik Informatika,S1,
+6,Perancangan Sistem Jaringan Komputer,Teknik Informatika,S1,
+6,Praktikum Perancangan Sistem Jaringan Komputer,Teknik Informatika,S1,
+6,Pemrograman Game,Teknik Informatika,S1,
+6,Praktikum Pemrograman Game,Teknik Informatika,S1,
+6,Machine Learning,Teknik Informatika,S1,
+7,Informatika Sosial,Teknik Informatika,S1,
+7,Interaksi Manusia dan Komputer,Teknik Informatika,S1,
+7,Etika & Hukum Profesi,Teknik Informatika,S1,
+7,Technopreneurship,Teknik Informatika,S1,
+7,Keterampilan Berkehidupan,Teknik Informatika,S1,
+7,Mata Kuliah Pilihan 1,Teknik Informatika,S1,
+7,Mata Kuliah Pilihan 2,Teknik Informatika,S1,
+8,Skripsi,Teknik Informatika,S1,
+Pilihan,Perancangan Content Management Systems (CMS),Teknik Informatika,S1,
+Pilihan,Komputer Grafik,Teknik Informatika,S1,
+Pilihan,Kriptologi,Teknik Informatika,S1,
+Pilihan,Sistem Pendukung Keputusan,Teknik Informatika,S1,
+Pilihan,Sistem Pakar,Teknik Informatika,S1,
+Pilihan,Pengolahan Citra,Teknik Informatika,S1,
+Pilihan,Pemrosesan Bahasa Alami,Teknik Informatika,S1,
+1,Pengantar Ilmu Komunikasi,Ilmu Komunikasi,S1,
+1,Pengantar Public Relations (PR),Ilmu Komunikasi,S1,
+1,Pengantar Penyiaran,Ilmu Komunikasi,S1,
+1,Perkembangan Teknologi Komunikasi,Ilmu Komunikasi,S1,
+1,Agama,Ilmu Komunikasi,S1,
+1,Pancasila,Ilmu Komunikasi,S1,
+1,Bahasa Indonesia,Ilmu Komunikasi,S1,
+1,English for Academic Purpose,Ilmu Komunikasi,S1,
+2,Teori Komunikasi,Ilmu Komunikasi,S1,
+2,Filsafat Komunikasi,Ilmu Komunikasi,S1,
+2,Komunikasi Massa,Ilmu Komunikasi,S1,
+2,Jurnalistik,Ilmu Komunikasi,S1,
+2,Dasar Logika,Ilmu Komunikasi,S1,
+2,Ibadah dan Muamalah,Ilmu Komunikasi,S1,
+2,Kewarganegaraan,Ilmu Komunikasi,S1,
+2,Standardized Test Preparation,Ilmu Komunikasi,S1,
+3,Metode Penelitian Sosial,Ilmu Komunikasi,S1,
+3,Komunikasi Antarpribadi,Ilmu Komunikasi,S1,
+3,Psikologi Komunikasi,Ilmu Komunikasi,S1,
+3,Komunikasi Kelompok dan Organisasi,Ilmu Komunikasi,S1,
+3,Komunikasi Politik,Ilmu Komunikasi,S1,
+3,Sosiologi Komunikasi,Ilmu Komunikasi,S1,
+3,Islam dan IPTEKS,Ilmu Komunikasi,S1,
+4,Kemuhammadiyahan,Ilmu Komunikasi,S1,
+4,Dasar Fotografi,Ilmu Komunikasi,S1,
+4,Statistik,Ilmu Komunikasi,S1,
+4,Sinematografi,Ilmu Komunikasi,S1,
+4,Metode Penelitian Komunikasi Kualitatif,Ilmu Komunikasi,S1,
+4,Komunikasi Sosial Pembangunan,Ilmu Komunikasi,S1,
+4,Cyber Public Relations,Ilmu Komunikasi,S1,
+4,Audio Radio,Ilmu Komunikasi,S1,
+5,Metode Penelitian Komunikasi Kuantitatif,Ilmu Komunikasi,S1,
+5,Public Speaking,Ilmu Komunikasi,S1,
+5,Komunikasi Antarbudaya,Ilmu Komunikasi,S1,
+5,Desain Grafis,Ilmu Komunikasi,S1,
+5,Komunikasi Pemasaran Terpadu,Ilmu Komunikasi,S1,
+5,"Isu, Risiko, dan Komunikasi Krisis",Ilmu Komunikasi,S1,KOM50643
+5,Branding,Ilmu Komunikasi,S1,KOM50744
+5,Fotografi Terapan,Ilmu Komunikasi,S1,KOM50843
+5,Reportase Penyiaran,Ilmu Komunikasi,S1,KOM50944
+6,Magang,Ilmu Komunikasi,S1,
+6,Media Baru,Ilmu Komunikasi,S1,
+6,Etika Hukum dan Profesi,Ilmu Komunikasi,S1,
+6,Informatika Sosial,Ilmu Komunikasi,S1,
+6,Penulisan Ilmiah,Ilmu Komunikasi,S1,
+6,Komunikasi Bisnis,Ilmu Komunikasi,S1,
+6,Manajemen Event,Ilmu Komunikasi,S1,
+6,Produksi Konten Media,Ilmu Komunikasi,S1,KOM60843
+6,Produksi Film,Ilmu Komunikasi,S1,
+7,Budaya Kontemporer dan Media,Ilmu Komunikasi,S1,
+7,Lifeskill,Ilmu Komunikasi,S1,
+7,Kampanye Public Relations,Ilmu Komunikasi,S1,
+7,Kajian Perilaku Konsumen,Ilmu Komunikasi,S1,
+7,Kajian Audiens Media,Ilmu Komunikasi,S1,
+7,Produksi TV,Ilmu Komunikasi,S1,
+7,Mata Kuliah Pilihan Pendukung 1,Ilmu Komunikasi,S1,
+7,Mata Kuliah Pilihan Pendukung 2,Ilmu Komunikasi,S1,
+7,Mata Kuliah Pilihan Pendukung 3,Ilmu Komunikasi,S1,
+8,Skripsi,Ilmu Komunikasi,S1,
+Pilihan,Kajian Media dan Gender,Ilmu Komunikasi,S1,
+Pilihan,Narasi Media,Ilmu Komunikasi,S1,
+Pilihan,Komunikasi Dakwah,Ilmu Komunikasi,S1,
+Pilihan,Komunikasi Kesehatan,Ilmu Komunikasi,S1,
+Pilihan,Industri Komunikasi Kreatif,Ilmu Komunikasi,S1,
+Pilihan,Komunikasi Persuasif,Ilmu Komunikasi,S1,
+1,Konsep Sistem Informasi,Sistem Informasi,S1,SIF3251301
+1,Pengantar Teknologi Informasi,Sistem Informasi,S1,SIF3251302
+1,Dasar Pemrograman,Sistem Informasi,S1,SIF3251303
+1,Praktikum Dasar Pemrograman,Sistem Informasi,S1,SIF3251104
+1,Kalkulus,Sistem Informasi,S1,SIF3251305
+1,Agama,Sistem Informasi,S1,SIF1251206
+1,English for Academic Purpose,Sistem Informasi,S1,SIF1251207
+1,Kepemimpinan dan Komunikasi Interpersonal,Sistem Informasi,S1,SIF3251208
+2,Sistem Basis Data,Sistem Informasi,S1,SIF3251309
+2,Praktikum Sistem Basis Data,Sistem Informasi,S1,SIF3251110
+2,Sistem Operasi,Sistem Informasi,S1,SIF3251311
+2,Praktikum Sistem Operasi,Sistem Informasi,S1,SIF3251112
+2,Statistika dan Probabilitas,Sistem Informasi,S1,SIF3251313
+2,Standardized Test Preparation,Sistem Informasi,S1,SIF1251214
+2,Pancasila,Sistem Informasi,S1,SIF1251215
+2,Manajemen Organisasi,Sistem Informasi,S1,SIF3251316
+2,Ibadah dan Muamalah,Sistem Informasi,S1,SIF1251217
+3,Manajemen Proses Bisnis,Sistem Informasi,S1,SIF3251318
+3,Pemrograman Berorientasi Objek,Sistem Informasi,S1,SIF3251319
+3,Praktikum Pemrograman Berorientasi Objek,Sistem Informasi,S1,SIF3251120
+3,Islam dan IPTEKS,Sistem Informasi,S1,SIF1251221
+3,Matematika Diskrit,Sistem Informasi,S1,SIF3251322
+3,Bahasa Indonesia,Sistem Informasi,S1,SIF1251223
+3,Manajemen Jaringan Komputer,Sistem Informasi,S1,SIF3251324
+3,Manajemen Basis Data,Sistem Informasi,S1,SIF3251325
+3,Praktikum Manajemen Basis Data,Sistem Informasi,S1,SIF3251126
+4,Etika Profesi dan Profesional,Sistem Informasi,S1,SIF3251227
+4,Strategi Bisnis Digital,Sistem Informasi,S1,SIF3251328
+4,Kemuhammadiyahan,Sistem Informasi,S1,SIF1251229
+4,Analisis dan Perancangan Sistem Informasi,Sistem Informasi,S1,SIF3251330
+4,Analisis Bisnis,Sistem Informasi,S1,SIF3251331
+4,Algoritma dan Struktur Data,Sistem Informasi,S1,SIF3251332
+4,Praktikum Algoritma dan Struktur Data,Sistem Informasi,S1,SIF3251133
+4,Pemrograman Web,Sistem Informasi,S1,SIF3251334
+4,Praktikum Pemrograman Web,Sistem Informasi,S1,SIF3251135
+5,Manajemen Proyek Sistem Informasi,Sistem Informasi,S1,SIF3251336
+5,Sistem Enterprise,Sistem Informasi,S1,SIF3251337
+5,Transformasi Digital,Sistem Informasi,S1,SIF3251238
+5,Kewarganegaraan,Sistem Informasi,S1,SIF1251239
+5,Interaksi Manusia Komputer,Sistem Informasi,S1,SIF3251340
+5,Informatika Sosial,Sistem Informasi,S1,SIF2251241
+5,Manajemen Hubungan Pelanggan,Sistem Informasi,S1,SIF3251342
+5,Mobile Apps,Sistem Informasi,S1,SIF3251343
+6,Keamanan Sistem Informasi,Sistem Informasi,S1,SIF3251244
+6,Kerja Praktek,Sistem Informasi,S1,SIF3251245
+6,Metodologi Penelitian dan Publikasi Ilmiah,Sistem Informasi,S1,SIF3251346
+6,Capstone I,Sistem Informasi,S1,SIF3251347
+6,Mata Kuliah Pilihan I,Sistem Informasi,S1,SIF32513XX
+6,Mata Kuliah Pilihan II,Sistem Informasi,S1,SIF32513XX
+6,Mata Kuliah Pilihan III,Sistem Informasi,S1,SIF32513XX
+7,Capstone II,Sistem Informasi,S1,SIF3251348
+7,Life Skill,Sistem Informasi,S1,SIF1251249
+7,Mata Kuliah Pilihan IV,Sistem Informasi,S1,SIF32513XX
+7,Mata Kuliah Pilihan V,Sistem Informasi,S1,SIF32513XX
+7,Mata Kuliah Pilihan VI,Sistem Informasi,S1,SIF32513XX
+7,Mata Kuliah Pilihan VII,Sistem Informasi,S1,SIF32513XX
+8,Skripsi,Sistem Informasi,S1,SIF3251650
+Pilihan,Audit dan Tata Kelola SI,Sistem Informasi,S1,SIF3251351
+Pilihan,Manajemen Kualitas SI,Sistem Informasi,S1,SIF3251352
+Pilihan,Sistem Informasi Medis,Sistem Informasi,S1,SIF3251353
+Pilihan,Sistem Pendukung Keputusan,Sistem Informasi,S1,SIF3251354
+Pilihan,Kecerdasan Bisnis,Sistem Informasi,S1,SIF3251355
+Pilihan,Teknologi Big Data,Sistem Informasi,S1,SIF3251356
+Pilihan,Sains Data,Sistem Informasi,S1,SIF3251357
+Pilihan,Sistem Rekomendasi,Sistem Informasi,S1,SIF3251358
+Pilihan,Manajemen Kepemimpinan Proyek Sistem Informasi,Sistem Informasi,S1,SIF3251359
+1,Logika dan Himpunan,Kecerdasan Buatan,S1,
+1,Konsep Kecerdasan Artifisial,Kecerdasan Buatan,S1,AIF3261302
+1,Pemrograman Dasar,Kecerdasan Buatan,S1,
+1,Praktikum Pemrograman Dasar,Kecerdasan Buatan,S1,
+1,Agama,Kecerdasan Buatan,S1,
+1,Bahasa Inggris untuk Akademik,Kecerdasan Buatan,S1,
+1,Kepemimpinan dan Komunikasi Interpersonal,Kecerdasan Buatan,S1,
+1,Kalkulus,Kecerdasan Buatan,S1,
+2,Literasi Digital,Kecerdasan Buatan,S1,AIF1261209
+2,Aljabar Linear dan Matriks,Kecerdasan Buatan,S1,
+2,Struktur Data,Kecerdasan Buatan,S1,AIF3261311
+2,Praktikum Struktur Data,Kecerdasan Buatan,S1,
+2,Statistika dan Probabilitas,Kecerdasan Buatan,S1,
+2,"Ibadah, Akhlak, dan Muamalah",Kecerdasan Buatan,S1,
+2,Persiapan Tes Standar,Kecerdasan Buatan,S1,
+2,Basis Data,Kecerdasan Buatan,S1,
+2,Praktikum Basis Data,Kecerdasan Buatan,S1,
+3,Matematika Diskrit,Kecerdasan Buatan,S1,
+3,Rekayasa Perangkat Lunak,Kecerdasan Buatan,S1,
+3,Pembelajaran Mesin,Kecerdasan Buatan,S1,AIF3261320
+3,Praktikum Pembelajaran Mesin,Kecerdasan Buatan,S1,
+3,Pemrograman Berorientasi Objek,Kecerdasan Buatan,S1,
+3,Praktikum Pemrograman Berorientasi Objek,Kecerdasan Buatan,S1,
+3,"Islam, Sains, dan Teknologi",Kecerdasan Buatan,S1,
+3,Pancasila,Kecerdasan Buatan,S1,
+3,Sistem Digital Terapan,Kecerdasan Buatan,S1,
+4,Bahasa Indonesia,Kecerdasan Buatan,S1,AIF1261327
+4,Internet of Things,Kecerdasan Buatan,S1,AIF3261328
+4,Pemrosesan Bahasa Natural,Kecerdasan Buatan,S1,AIF3261329
+4,Agen Kecerdasan Buatan,Kecerdasan Buatan,S1,AIF3261330
+4,Praktikum Agentic AI,Kecerdasan Buatan,S1,AIF3261131
+4,Pembelajaran Mendalam,Kecerdasan Buatan,S1,AIF3261332
+4,Kemuhammadiyahan,Kecerdasan Buatan,S1,AIF1261233
+4,Visi Komputer,Kecerdasan Buatan,S1,AIF3261334
+5,Gim Cerdas,Kecerdasan Buatan,S1,AIF3261335
+5,Praktikum Gim Cerdas,Kecerdasan Buatan,S1,AIF3261136
+5,Generative AI (Advanced Deep Learning),Kecerdasan Buatan,S1,AIF3261337
+5,Etika dalam Kecerdasan Buatan,Kecerdasan Buatan,S1,AIF3261338
+5,Informatika Sosial,Kecerdasan Buatan,S1,AIF2261239
+5,Web Intelligence,Kecerdasan Buatan,S1,AIF3261340
+5,Otomasi Kecerdasan Buatan,Kecerdasan Buatan,S1,AIF3261341
+5,Praktikum Otomasi Kecerdasan Buatan,Kecerdasan Buatan,S1,AIF3261142
+5,Analisis dan Perancangan Sistem Cerdas,Kecerdasan Buatan,S1,AIF3261343
+6,Proyek Kecerdasan Artifisial 1,Kecerdasan Buatan,S1,AIF3261344
+6,Interaksi Manusia dan Komputer,Kecerdasan Buatan,S1,
+6,Sains Data,Kecerdasan Buatan,S1,
+6,Kapita Selekta,Kecerdasan Buatan,S1,
+6,Kewarganegaraan,Kecerdasan Buatan,S1,
+6,Metodologi Penelitian dan Publikasi Ilmiah,Kecerdasan Buatan,S1,
+6,Praktik Kerja Nyata (Magang),Kecerdasan Buatan,S1,
+7,Proyek Kecerdasan Artifisial 2,Kecerdasan Buatan,S1,AIF3261351
+7,Kecerdasan Buatan untuk Kebaikan Sosial,Kecerdasan Buatan,S1,
+7,Technopreneurship,Kecerdasan Buatan,S1,
+7,Keterampilan Berkehidupan,Kecerdasan Buatan,S1,
+7,Mata Kuliah Pilihan 1,Kecerdasan Buatan,S1,
+7,Mata Kuliah Pilihan 2,Kecerdasan Buatan,S1,
+8,Tugas Akhir / Skripsi,Kecerdasan Buatan,S1,
+Pilihan,Kecerdasan Buatan untuk Kesehatan,Kecerdasan Buatan,S1,
+Pilihan,Kecerdasan Buatan untuk Pendidikan,Kecerdasan Buatan,S1,
+Pilihan,Kecerdasan Buatan untuk Ekonomi Hijau,Kecerdasan Buatan,S1,
+Pilihan,Kecerdasan Buatan untuk Rekayasa Perangkat Lunak,Kecerdasan Buatan,S1,
+Pilihan,Sistem Rekomendasi,Kecerdasan Buatan,S1,
+Pilihan,Kecerdasan Bisnis,Kecerdasan Buatan,S1,
+Pilihan,Teknologi Big Data,Kecerdasan Buatan,S1,
+Pilihan,Teknologi Blockchain,Kecerdasan Buatan,S1,
+Pilihan,Ilmu Komputasi Sosial,Kecerdasan Buatan,S1,

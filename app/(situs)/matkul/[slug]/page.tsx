@@ -12,6 +12,7 @@ import { PastelDecor, gradienPastel } from "@/components/pastel";
 import { IkonMatkulIcon } from "@/components/ikon-matkul";
 import {
   MATKUL,
+  labelSks,
   catatanByMatkul,
   getMatkul,
   kontributorMatkul,
@@ -63,15 +64,17 @@ export default async function MatkulDetailPage({
           <div className="relative z-10 max-w-xl [text-shadow:0_1px_2px_rgba(0,0,0,.08)]">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wider">
               <IkonMatkulIcon ikon={m.ikon} weight="fill" />
-              {m.kode} · SEMESTER {m.semester} · {m.sks} SKS
+              {[m.kode, `SEMESTER ${m.semester}`, labelSks(m)].filter(Boolean).join(" · ")}
             </span>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-[42px] sm:leading-tight">
               {m.nama}
             </h1>
             <p className="mt-2 text-white/85">{m.deskripsi}</p>
-            <p className="mt-4 flex items-center gap-2 text-sm text-white/85">
-              <ChalkboardTeacher size={18} aria-hidden /> {m.dosen}
-            </p>
+            {m.dosen && (
+              <p className="mt-4 flex items-center gap-2 text-sm text-white/85">
+                <ChalkboardTeacher size={18} aria-hidden /> {m.dosen}
+              </p>
+            )}
             <dl className="mt-6 flex gap-8">
               <div className="flex flex-col-reverse">
                 <dt className="text-xs text-white/75">catatan</dt>

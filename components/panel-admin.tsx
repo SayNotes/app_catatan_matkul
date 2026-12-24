@@ -853,10 +853,10 @@ export function KelolaMatkul() {
           className="mb-6 grid scroll-mt-4 gap-4 rounded-[20px] border border-line bg-[#fafafb] p-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           <h3 className="text-base font-semibold sm:col-span-2 lg:col-span-4">{edit ? `Ubah ${edit.nama}` : "Mata kuliah baru"}</h3>
-          {isian("kode", "Kode", { placeholder: "IF2110" })}
+          {isian("kode", "Kode", { placeholder: "SIF3251301 atau TI407" })}
           <div className="lg:col-span-2">{isian("nama", "Nama")}</div>
           {pilih("semester", "Semester", (semester ?? []).map((s) => ({ v: s.nomor, l: s.nama })), edit?.semester ?? (sem !== "semua" ? sem : ""))}
-          {isian("sks", "SKS", { type: "number", min: 1, max: 6, inputMode: "numeric" })}
+          {isian("sks", "SKS (0 = belum tahu)", { type: "number", min: 0, max: 8, inputMode: "numeric" })}
           {isian("dosen", "Dosen")}
           {isian("prodi", "Prodi")}
           <div className="grid grid-cols-2 gap-4">
@@ -905,7 +905,7 @@ export function KelolaMatkul() {
                       warna={m.warna}
                       label={m.kode.replace(/^\D+/, "")}
                       judul={m.nama}
-                      sub={`${m.kode} · ${m.sks} SKS`}
+                      sub={m.sks > 0 ? `${m.kode} · ${m.sks} SKS` : m.kode}
                       ikon={<IkonMatkulIcon ikon={m.ikon} size={18} weight="bold" />}
                       isiJudul={m.dosen}
                       isiSub={m.deskripsi}
