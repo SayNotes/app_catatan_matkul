@@ -47,7 +47,7 @@ Website berbagi catatan kuliah per mata kuliah dan semester (CatatanMatkul v1.0)
 - Halaman publik di `app/(situs)/`, panel admin di `app/admin/`, API di `app/api/`, komponen di `components/`, logika di `lib/`.
 - Semua input API divalidasi di server lewat `lib/validasi.ts` (`periksa`). Tambahkan skema baru di sana, bukan validasi ad-hoc di route.
 - Ubah skema DB hanya lewat `lib/db/schema.ts` lalu `npm run db:generate`. Jangan mengedit file migrasi yang sudah ada di `drizzle/`.
-- Tampilan mengikuti tema "ruang belajar malam": kepala halaman di atas latar `.halaman-malam`, isinya di atas kertas (`bg-kertas`, kartu `bg-lembar shadow-kertas`), sudut hampir siku, judul `font-serif`, dan `font-poster` (Anton) hanya untuk poster, angka besar, dan teks raksasa. Halaman sederhana memakai `HalamanKertas`. Bagian hero beranda tidak diubah.
+- Tampilan mengikuti tema "ruang belajar malam": kepala halaman di atas latar `.halaman-malam`, isinya di atas kertas (`bg-kertas`, kartu `bg-lembar shadow-kertas`), sudut hampir siku, judul `font-serif`, dan `font-poster` (Anton) hanya untuk poster, angka besar, dan teks raksasa. Halaman sederhana memakai `HalamanKertas`, halaman admin memakai `HalamanAdmin` dan `Bagian` (`components/panel-admin.tsx`). Bagian hero beranda tidak diubah.
 - Pesan galat menyebut penyebab dan cara memperbaikinya ("Ukuran berkas 14 MB melebihi batas 10 MB."). Tombol memakai kata kerja jelas ("Unggah Catatan", "Setujui"). Aksi hapus selalu minta konfirmasi.
 
 ## Aturan yang wajib ditegakkan di server

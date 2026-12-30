@@ -22,9 +22,9 @@ type Pengguna = {
 };
 type Hasil = { total: number; perHalaman: number; daftar: Pengguna[] };
 
-const pil = "inline-flex h-6 items-center rounded-[3px] px-2.5 text-[11px] font-semibold";
+const pil = "inline-block px-1.5 text-xs leading-5 font-semibold";
 const tombol =
-  "h-9 rounded-[3px] border border-line bg-lembar px-4 text-xs font-semibold transition-colors hover:border-ink disabled:pointer-events-none disabled:opacity-45";
+  "relative h-9 rounded-[3px] border border-isian/50 bg-lembar px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:-inset-y-1 hover:border-ink active:translate-y-px disabled:pointer-events-none disabled:opacity-45";
 
 /** Cari, aktifkan atau nonaktifkan akun, dan atur peran admin (SKPL-F-18, UI-12). */
 export function KelolaPengguna() {
@@ -65,7 +65,7 @@ export function KelolaPengguna() {
       {q.gagal && !q.data ? (
         <GagalMuat pesan={q.gagal} muat={q.muat} />
       ) : !q.data ? (
-        <div role="status" className="h-64 animate-pulse rounded-[4px] bg-chip">
+        <div role="status" className="h-64 bg-chip motion-safe:animate-pulse">
           <span className="sr-only">Memuat pengguna…</span>
         </div>
       ) : q.data.daftar.length ? (
@@ -75,7 +75,7 @@ export function KelolaPengguna() {
           onPilih={(halaman) => setCari((c) => ({ ...c, halaman }))}
           className="scroll-mt-4"
         >
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="divide-y divide-line border-t border-line">
             {q.data.daftar.map((u) => (
               <Baris key={u.id} u={u} sendiri={u.username === saya?.username} aksi={q.aksi} />
             ))}
@@ -85,6 +85,7 @@ export function KelolaPengguna() {
         <EmptyState
           judul="Tidak ada pengguna yang cocok"
           teks="Periksa ejaannya, atau cari dengan sebagian nama atau emailnya."
+          className="shadow-none!"
         />
       )}
     </Bagian>
@@ -100,26 +101,26 @@ function Baris({ u, sendiri, aksi }: { u: Pengguna; sendiri: boolean; aksi: Aksi
     setProses(false);
   }
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
-      <div className="min-w-0 flex-1 basis-64 [overflow-wrap:anywhere]">
+    <li className="grid items-center gap-x-6 gap-y-3 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_15.5rem]">
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <p className="flex flex-wrap items-center gap-1.5">
-          <Link href={`/profil/${u.username}`} className="text-sm font-semibold hover:underline">
+          <Link href={`/profil/${u.username}`} className="text-[15px] font-semibold underline-offset-4 hover:underline">
             {u.nama}
           </Link>
-          {u.peran === "admin" && <span className={`${pil} bg-ink text-white`}>Admin</span>}
+          {u.peran === "admin" && <span className={`${pil} bg-ink text-lembar`}>Admin</span>}
           {!u.aktif && <span className={`${pil} bg-danger-soft text-danger`}>Nonaktif</span>}
           {!u.emailTerverifikasi && <span className={`${pil} bg-chip text-ink-soft`}>Email belum terverifikasi</span>}
         </p>
-        <p className="mt-0.5 text-xs text-ink-soft [overflow-wrap:anywhere]">
-          {[`@${u.username}`, u.email, labelProdi({ prodi: u.prodi, angkatan: u.angkatan ?? 0 })]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
+        <p className="text-[13px] text-ink-soft">@{u.username}</p>
+      </div>
+      <div className="min-w-0 text-[13px] text-ink-soft [overflow-wrap:anywhere]">
+        <p>{u.email}</p>
+        <p>{labelProdi({ prodi: u.prodi, angkatan: u.angkatan ?? 0 })}</p>
       </div>
       {sendiri ? (
-        <p className="text-xs text-ink-soft">Ini akunmu. Hanya admin lain yang bisa mengubahnya.</p>
+        <p className="text-[13px] text-ink-soft">Ini akunmu. Hanya admin lain yang bisa mengubahnya.</p>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 lg:justify-end">
           <button
             type="button"
             disabled={proses || (!u.aktif && u.peran !== "admin")}

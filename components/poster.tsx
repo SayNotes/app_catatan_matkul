@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
 import type { IkonMatkul, MataKuliah } from "@/lib/data";
 import { ukuranJudul } from "@/lib/kipas";
-import type { CatatanRingkas } from "@/lib/kueri";
 import { palet, type Warna } from "@/lib/warna";
 import { GeoArt } from "./geo-art";
 import { IkonMatkulIcon } from "./ikon-matkul";
 
 const KERTAS = "#f6ecd9";
+
+/** Yang dibutuhkan untuk menggambar poster catatan; panel admin tidak punya data selengkap CatatanRingkas. */
+type IsiPoster = { id: string; judul: string; pertemuan: number; matkulDetail: Pick<MataKuliah, "nama" | "warna" | "ikon"> };
 
 type Motif = { warna: Warna; ikon: IkonMatkul; seed: string; varian: number };
 
@@ -81,7 +83,7 @@ export function PosterMatkul({ m, varian }: { m: MataKuliah; varian: number }) {
   );
 }
 
-export function PosterCatatan({ c, varian }: { c: CatatanRingkas; varian: number }) {
+export function PosterCatatan({ c, varian }: { c: IsiPoster; varian: number }) {
   const m = c.matkulDetail;
   return (
     <Poster
@@ -98,7 +100,7 @@ export function PosterLangkah({ nomor, dari, motif }: { nomor: number; dari: num
 }
 
 /** Potongan poster melebar (16:9) sebagai gambar kartu catatan. */
-export function SampulCatatan({ c, varian, className = "" }: { c: CatatanRingkas; varian: number; className?: string }) {
+export function SampulCatatan({ c, varian, className = "" }: { c: IsiPoster; varian: number; className?: string }) {
   const m = c.matkulDetail;
   const p = palet(m.warna);
   const { latar, teks } = gaya({ warna: m.warna, ikon: m.ikon, seed: c.id, varian });

@@ -22,19 +22,6 @@ const LINKS = [
   { href: "/#cara-kerja", label: "Cara Kerja" },
 ];
 
-/** Logo teks, dipakai juga di footer & panel admin (latar terang). */
-export function Logo({ terang = false }: { terang?: boolean }) {
-  return (
-    <Link
-      href="/"
-      aria-label="Camat, ke beranda"
-      className={`font-brush text-[28px] leading-none ${terang ? "text-kertas" : "text-ink"}`}
-    >
-      Ca<span className={terang ? "text-lampu" : "text-lampu-tua"}>mat</span>
-    </Link>
-  );
-}
-
 /**
  * Logo Camat (huruf krem, latar transparan) di pojok kiri atas, mengangguk saat di-hover.
  * Di beranda langsung di atas video; di halaman lain (latar putih) diberi label gelap supaya terbaca.
